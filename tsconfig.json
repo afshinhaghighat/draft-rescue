@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": false,
+    "types": [
+      "vitest/globals",
+      "node"
+    ],
+    "noEmit": true,
+    "paths": {
+      "draft-rescue": [
+        "./src/index.ts"
+      ],
+      "draft-rescue/react": [
+        "./src/react.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "test",
+    "demo/src",
+    "e2e",
+    "playwright.config.ts",
+    "vitest.config.ts",
+    "tsup.config.ts",
+    "demo/vite.config.ts"
+  ]
+}

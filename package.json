@@ -1,0 +1,105 @@
+{
+  "name": "draft-rescue",
+  "version": "1.0.0",
+  "description": "Recover unfinished forms across refreshes and resolve conflicting drafts between browser tabs. Versioned IndexedDB snapshots (Dexie), BroadcastChannel tab sync, schema migrations and clear-on-submit, with a React hook.",
+  "keywords": [
+    "form",
+    "draft",
+    "autosave",
+    "recovery",
+    "indexeddb",
+    "dexie",
+    "broadcastchannel",
+    "multi-tab",
+    "conflict",
+    "react",
+    "hook",
+    "typescript"
+  ],
+  "author": "Afshin Haghighatnia <afshin.hagigat@gmail.com> (https://afshin.dev)",
+  "license": "MIT",
+  "homepage": "https://afshinhaghighat.github.io/draft-rescue/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afshinhaghighat/draft-rescue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/afshinhaghighat/draft-rescue/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "demo:dev": "vite --config demo/vite.config.ts",
+    "demo:build": "vite build --config demo/vite.config.ts",
+    "demo:preview": "vite preview --config demo/vite.config.ts --port 4173 --strictPort",
+    "smoke": "node scripts/smoke.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.8",
+    "jsdom": "^27.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
