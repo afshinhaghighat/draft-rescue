@@ -1,9 +1,9 @@
 # Draft Rescue 🛟
 
 [![CI](https://github.com/afshinhaghighat/draft-rescue/actions/workflows/ci.yml/badge.svg)](https://github.com/afshinhaghighat/draft-rescue/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/draft-rescue.svg)](https://www.npmjs.com/package/draft-rescue)
+[![demo](https://img.shields.io/badge/demo-live-ef5d43.svg)](https://afshinhaghighat.github.io/draft-rescue/)
 [![types](https://img.shields.io/badge/types-TypeScript-3178c6.svg)](./src/types.ts)
-[![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![license](https://img.shields.io/github/license/afshinhaghighat/draft-rescue.svg)](./LICENSE)
 
 **Recover unfinished forms across refreshes, and settle conflicting drafts between browser tabs, without ever overwriting one silently.**
 
