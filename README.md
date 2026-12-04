@@ -9,7 +9,7 @@
 
 **[Live demo →](https://afshinhaghighat.github.io/draft-rescue/)** · [API reference](./docs/reference.md) · [Acceptance checks](./docs/acceptance.md) · [Changelog](./CHANGELOG.md)
 
-[![Draft Rescue demo: two tabs edited the same cover letter, and the second tab shows both versions side by side with the differences highlighted](./docs/screenshot.png)](https://afshinhaghighat.github.io/draft-rescue/)
+[![Draft Rescue demo: two tabs edited the same cover letter, and the second tab shows both versions side by side with the differences highlighted](./docs/demo-tabs-conflict.png)](https://afshinhaghighat.github.io/draft-rescue/)
 
 ## What it is for
 
