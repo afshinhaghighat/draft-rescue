@@ -104,7 +104,7 @@ function HeroArt() {
       </defs>
       <g className="wave">
         <path d="M0 250 Q 45 230 90 250 T 180 250 T 270 250 T 360 250 V320 H0Z" fill="var(--steel-2)" />
-        <path d="M0 268 Q 45 248 90 268 T 180 268 T 270 268 T 360 268 V320 H0Z" fill="var(--steel)" />
+        <path d="M0 268 Q 45 248 90 268 T 180 268 T 270 268 T 360 268 V320 H0Z" fill="var(--steel-3)" />
       </g>
       <g className="float">
         <g transform="rotate(-7 180 140)">

@@ -8,12 +8,14 @@
   --ink-faint: #71717a;
   --rule: #e4e4e7;
   --safety: #facc15;
-  --safety-deep: #ca8a04;
+  --safety-deep: #eab308;
   --safety-wash: #fef9c3;
   --on-safety: #18181b;
   --highlight: #facc15;
+  --diff: #fef08a;
   --steel: #475569;
   --steel-2: #cbd5e1;
+  --steel-3: #94a3b8;
   --steel-wash: #f1f5f9;
   --leaf: #15803d;
   --focus: #18181b;
@@ -39,8 +41,10 @@
     --safety-wash: #2a2408;
     --on-safety: #18181b;
     --highlight: rgba(250, 204, 21, 0.38);
+    --diff: rgba(250, 204, 21, 0.24);
     --steel: #94a3b8;
     --steel-2: #334155;
+    --steel-3: #1e293b;
     --steel-wash: #161e2b;
     --leaf: #4ade80;
     --focus: #facc15;
@@ -204,7 +208,7 @@ textarea { resize: vertical; min-height: 84px; }
 .version dl { margin: 0; display: grid; gap: 6px; }
 .version dt { font-size: 11.5px; color: var(--ink-faint); }
 .version dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
-.version .diff dd { background: linear-gradient(transparent 55%, var(--highlight) 55%); font-weight: 600; }
+.version .diff dd { background: linear-gradient(transparent 55%, var(--diff) 55%); font-weight: 600; }
 .version em { color: var(--ink-faint); }
 
 /* ------------------------------------------------------------- inspector */
