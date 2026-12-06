@@ -1,5 +1,6 @@
 import Dexie from 'dexie';
 import { useEffect, useState, type ReactNode } from 'react';
+import { Check, Lock, RotateCw } from 'lucide-react';
 import type { DraftBroadcast, DraftRecord } from 'draft-rescue';
 import { time } from './lib';
 
@@ -32,16 +33,16 @@ export function BrowserFrame({
       <div className="frame-url">
         {onReload ? (
           <button type="button" className="reload" onClick={onReload} aria-label={`Reload ${label}`} data-testid="reload">
-            ⟳
+            <RotateCw size={14} aria-hidden />
           </button>
         ) : (
           <span className="reload ghosted" aria-hidden>
-            ⟳
+            <RotateCw size={14} />
           </span>
         )}
         <span className="url">
           <span className="lock" aria-hidden>
-            🔒
+            <Lock size={11} strokeWidth={2.5} />
           </span>
           {url}
         </span>
@@ -143,7 +144,13 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
         }
       }}
     >
-      {done ? 'Copied ✓' : label}
+      {done ? (
+        <>
+          Copied <Check size={14} aria-hidden />
+        </>
+      ) : (
+        label
+      )}
     </button>
   );
 }

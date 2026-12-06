@@ -90,7 +90,7 @@ main, .hero, .footer, .topbar { max-width: 1180px; margin: 0 auto; padding-left:
 .install { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--paper); border-radius: 12px; padding: 6px 6px 6px 16px; max-width: 100%; }
 .install code { background: none; border: 0; color: inherit; font-size: 14.5px; padding: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .install code::before { content: '$ '; color: var(--safety); }
-.copy { font: 600 12.5px var(--sans); border: 0; border-radius: 8px; padding: 7px 11px; cursor: pointer; background: var(--paper-hi); color: var(--ink); white-space: nowrap; }
+.copy { display: inline-flex; align-items: center; gap: 4px; font: 600 12.5px var(--sans); border: 0; border-radius: 8px; padding: 7px 11px; cursor: pointer; background: var(--paper-hi); color: var(--ink); white-space: nowrap; }
 .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 28px 0 0; }
 .badges li { font-size: 13px; color: var(--ink-soft); border: 1px dashed var(--ink-faint); padding: 3px 10px; border-radius: 999px; }
 .hero-art { display: grid; place-items: center; }
@@ -148,7 +148,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .reload:hover { border-color: var(--ink); color: var(--ink); background: var(--safety-wash); }
 .reload.ghosted { opacity: 0.35; cursor: default; }
 .url { flex: 1; min-width: 0; background: var(--paper); border-radius: 999px; padding: 5px 12px; font: 12.5px var(--mono); color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lock { font-size: 10px; margin-right: 6px; }
+.lock { display: inline-flex; vertical-align: -1px; margin-right: 6px; }
 .frame-body { padding: 18px; }
 
 /* ------------------------------------------------------------ draft card */
@@ -194,7 +194,7 @@ textarea { resize: vertical; min-height: 84px; }
 .banner-conflict .banner-icon { background: var(--ink); color: var(--paper); }
 .banner .banner-body { grid-column: 2 / -1; }
 .banner:has(.icon-btn) .banner-body { grid-column: 2; }
-.icon-btn { border: 0; background: transparent; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink-soft); padding: 2px 6px; }
+.icon-btn { display: grid; place-items: center; border: 0; background: transparent; line-height: 1; cursor: pointer; color: var(--ink-soft); padding: 2px 6px; }
 .banner details { margin-top: 8px; font-size: 13px; }
 .banner pre, .channel-log { font: 12px/1.5 var(--mono); background: var(--paper-hi); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; overflow: auto; margin: 8px 0 0; }
 .preview { list-style: none; padding: 10px 12px; margin: 10px 0 0; background: var(--paper-hi); border: 1px solid var(--rule); border-radius: 8px; font-size: 13.5px; display: grid; gap: 4px; }
