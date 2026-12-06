@@ -1,29 +1,50 @@
 name: Release
 
+# Every merge to main runs this workflow.
+#
+# - While changesets are pending, it keeps a "Version packages" pull request up
+#   to date with the bumped version and the new CHANGELOG.md entry.
+# - When that pull request is merged (no changesets left), it tags v<version>
+#   and publishes a GitHub Release with the notes from CHANGELOG.md. With the
+#   repository variable NPM_PUBLISH=true and the NPM_TOKEN secret it also
+#   publishes the package to npm with provenance.
+
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: release-${{ github.ref }}
 
 permissions:
   contents: write
+  pull-requests: write
   id-token: write
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org
           cache: npm
+          registry-url: https://registry.npmjs.org
       - run: npm ci
-      - run: npm run typecheck && npm test && npm run build
-      - run: npm publish --provenance --access public
+      - id: changesets
+        uses: changesets/action@v2
+        with:
+          version-script: npm run version-packages
+          pr-title: Version packages
+          commit-message: Version packages
         env:
+          # Used by the changelog generator to link each change to its pull request.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - if: steps.changesets.outputs.has-changesets == 'false'
+        run: npm run release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_PUBLISH: ${{ vars.NPM_PUBLISH }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - name: GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md" --verify-tag || true
+          NPM_CONFIG_PROVENANCE: "true"
