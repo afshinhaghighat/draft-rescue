@@ -238,6 +238,10 @@ npm login
 npm publish --access public
 ```
 
+## Credits
+
+The demo uses [Lucide](https://lucide.dev) icons (ISC license). The library itself ships no icons.
+
 ## License
 
 [MIT](./LICENSE) © [Afshin Haghighatnia](https://afshin.dev)

@@ -573,7 +573,8 @@ function Footer() {
         Draft Rescue is open source under the MIT license. Made by <a href="https://afshin.dev">Afshin Haghighatnia</a>.
       </p>
       <p className="footer-links">
-        <a href={REPO}>GitHub</a> · <a href={NPM}>npm</a> · <a href={`${REPO}/blob/main/CHANGELOG.md`}>Changelog</a>
+        <a href={REPO}>GitHub</a> · <a href={NPM}>npm</a> · <a href={`${REPO}/blob/main/CHANGELOG.md`}>Changelog</a> · Icons by{' '}
+        <a href="https://lucide.dev">Lucide</a>
       </p>
     </footer>
   );
