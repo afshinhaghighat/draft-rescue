@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { ArrowDown } from 'lucide-react';
 import { BrowserFrame, CopyButton, Inspector } from './Chrome';
 import { DraftCard, LifebuoyIcon } from './DraftCard';
 import { createFaultyStorage, NPM, noteForm, releases, REPO, shippingForm, ticketForm, type Faults } from './lib';
@@ -76,7 +77,7 @@ function Hero() {
             <CopyButton text={INSTALL} />
           </div>
           <a className="btn primary big" href="#recovery">
-            Try it below ↓
+            Try it below <ArrowDown size={18} aria-hidden />
           </a>
         </div>
         <ul className="badges">
@@ -179,7 +180,7 @@ function RecoverySection() {
       number="01"
       kicker="Refresh‑proof"
       title="Close the tab. Come back. It's all still there."
-      steps={['Type something in the ticket.', 'Wait for “Saved”, then hit ⟳ in the window (or reload the page).', 'Restore the draft, or start fresh.']}
+      steps={['Type something in the ticket.', 'Wait for “Saved”, then hit reload in the window (or reload the page).', 'Restore the draft, or start fresh.']}
       aside={
         <p>
           Every change is written as a debounced, versioned snapshot keyed by form and profile. On the next visit the
