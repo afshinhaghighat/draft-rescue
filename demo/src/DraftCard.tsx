@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { AppWindow, GitFork, Info, LifeBuoy, TriangleAlert, X } from 'lucide-react';
 import type { DraftNoticeKind, DraftStorage } from 'draft-rescue';
 import { useDraftRescue, type UseDraftRescueResult } from 'draft-rescue/react';
 import { ago, emptyValues, time, type FormSpec, type Values } from './lib';
@@ -82,7 +83,7 @@ export function DraftCard({ spec, dbName, profile, storage, debounceMs = 450, te
       )}
 
       {status.type === 'remote-newer' && (
-        <Banner tone="info" testId="remote-banner" icon={<TabsIcon />} title="Updated in another tab">
+        <Banner tone="info" testId="remote-banner" icon={<AppWindow size={20} aria-hidden />} title="Updated in another tab">
           <p>
             Revision {status.remote.revision} was saved elsewhere at {time(status.remote.updatedAt)}. Nothing here was
             touched.
@@ -107,7 +108,7 @@ export function DraftCard({ spec, dbName, profile, storage, debounceMs = 450, te
       )}
 
       {status.type === 'conflict' && (
-        <Banner tone="conflict" testId="conflict-banner" icon={<SplitIcon />} title="Two versions, your call">
+        <Banner tone="conflict" testId="conflict-banner" icon={<GitFork size={20} aria-hidden />} title="Two versions, your call">
           <p>This tab and another tab both changed the draft. Nothing is overwritten until you pick one.</p>
           <div className="compare">
             <Version label="This tab" values={status.local} spec={spec} differing={differing} testId="mine-version" />
@@ -215,7 +216,7 @@ function NoticeBanner({ draft }: { draft: UseDraftRescueResult<Values> }) {
   return (
     <div className={`banner banner-${tone}`} data-testid="notice" data-kind={notice.kind} role="alert">
       <div className="banner-icon" aria-hidden>
-        {tone === 'warn' ? '⚠︎' : 'ⓘ'}
+        {tone === 'warn' ? <TriangleAlert size={18} /> : <Info size={18} />}
       </div>
       <div className="banner-body">
         <strong>{noticeCopy[notice.kind]}</strong>
@@ -231,7 +232,7 @@ function NoticeBanner({ draft }: { draft: UseDraftRescueResult<Values> }) {
         )}
       </div>
       <button type="button" className="icon-btn" aria-label="Dismiss" onClick={draft.dismissNotice}>
-        ×
+        <X size={16} aria-hidden />
       </button>
     </div>
   );
@@ -282,28 +283,5 @@ function Version({ label, values, spec, differing, testId }: { label: string; va
 }
 
 export function LifebuoyIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.2" />
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2.2" />
-      <path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function TabsIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <rect x="3" y="6" width="14" height="14" rx="2" stroke="currentColor" strokeWidth="2" />
-      <path d="M7 3h12a2 2 0 012 2v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function SplitIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path d="M12 21v-7M12 14L5 6M12 14l7-8M5 6V10M5 6h4M19 6v4M19 6h-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return <LifeBuoy size={size} strokeWidth={2.2} aria-hidden />;
 }
