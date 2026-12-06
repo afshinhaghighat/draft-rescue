@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Demo: refreshed color palette and typography.
+
 ## [1.0.0] - 2026-12-03
 
 ### Added
@@ -18,4 +24,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - ESM and CommonJS builds with TypeScript declarations.
 - Live demo, Playwright end-to-end tests and an install smoke test.
 
+[Unreleased]: https://github.com/afshinhaghighat/draft-rescue/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/afshinhaghighat/draft-rescue/releases/tag/v1.0.0

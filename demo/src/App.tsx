@@ -103,8 +103,8 @@ function HeroArt() {
         </pattern>
       </defs>
       <g className="wave">
-        <path d="M0 250 Q 45 230 90 250 T 180 250 T 270 250 T 360 250 V320 H0Z" fill="var(--sea-2)" />
-        <path d="M0 268 Q 45 248 90 268 T 180 268 T 270 268 T 360 268 V320 H0Z" fill="var(--sea)" />
+        <path d="M0 250 Q 45 230 90 250 T 180 250 T 270 250 T 360 250 V320 H0Z" fill="var(--steel-2)" />
+        <path d="M0 268 Q 45 248 90 268 T 180 268 T 270 268 T 360 268 V320 H0Z" fill="var(--steel-3)" />
       </g>
       <g className="float">
         <g transform="rotate(-7 180 140)">
@@ -115,17 +115,17 @@ function HeroArt() {
           <rect x="122" y="106" width="96" height="7" rx="3.5" fill="var(--ink-soft)" />
           <rect x="122" y="124" width="104" height="7" rx="3.5" fill="var(--ink-soft)" />
           <rect x="122" y="142" width="54" height="7" rx="3.5" fill="var(--ink-soft)" />
-          <path d="M180 142 h 30" stroke="var(--coral)" strokeWidth="3" strokeDasharray="4 5" strokeLinecap="round" className="typing" />
+          <path d="M180 142 h 30" stroke="var(--safety-deep)" strokeWidth="3" strokeDasharray="4 5" strokeLinecap="round" className="typing" />
         </g>
         <g transform="translate(232 168)">
-          <circle r="52" fill="var(--coral)" stroke="var(--ink)" strokeWidth="2.5" />
-          <circle r="25" fill="var(--sea-2)" stroke="var(--ink)" strokeWidth="2.5" />
+          <circle r="52" fill="var(--safety)" stroke="var(--ink)" strokeWidth="2.5" />
+          <circle r="25" fill="var(--steel-2)" stroke="var(--ink)" strokeWidth="2.5" />
           {[0, 90, 180, 270].map((a) => (
-            <path key={a} d="M -12 -51 A 52 52 0 0 1 12 -51 L 6 -25 A 25 25 0 0 0 -6 -25 Z" fill="var(--paper-hi)" stroke="var(--ink)" strokeWidth="2" transform={`rotate(${a + 45})`} />
+            <path key={a} d="M -12 -51 A 52 52 0 0 1 12 -51 L 6 -25 A 25 25 0 0 0 -6 -25 Z" fill="#18181b" stroke="var(--ink)" strokeWidth="2" transform={`rotate(${a + 45})`} />
           ))}
         </g>
       </g>
-      <g className="sparkles" fill="var(--sun)">
+      <g className="sparkles" fill="var(--safety)" stroke="var(--ink)" strokeWidth="1.2" strokeLinejoin="round">
         <path d="M60 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" />
         <path d="M310 52 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" />
         <path d="M300 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" />
@@ -345,9 +345,9 @@ function FailuresSection() {
 }
 
 const people = [
-  { id: 'alice', name: 'Alice', color: 'var(--coral)' },
-  { id: 'bob', name: 'Bob', color: 'var(--sea)' },
-  { id: 'guest', name: 'Guest', color: 'var(--sun)' },
+  { id: 'alice', name: 'Alice', color: '#facc15', ink: '#18181b' },
+  { id: 'bob', name: 'Bob', color: '#475569', ink: '#ffffff' },
+  { id: 'guest', name: 'Guest', color: '#18181b', ink: '#facc15' },
 ];
 
 function ProfilesSection() {
@@ -371,7 +371,7 @@ function ProfilesSection() {
           <div className="people" role="radiogroup" aria-label="Signed-in profile">
             {people.map((p) => (
               <button key={p.id} role="radio" aria-checked={profile === p.id} className={`person ${profile === p.id ? 'on' : ''}`} onClick={() => setProfile(p.id)} data-testid={`profile-${p.id}`}>
-                <span className="avatar" style={{ background: p.color }}>
+                <span className="avatar" style={{ background: p.color, color: p.ink }}>
                   {p.name[0]}
                 </span>
                 {p.name}
