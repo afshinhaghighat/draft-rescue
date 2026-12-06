@@ -73,7 +73,10 @@
     "demo:build": "vite build --config demo/vite.config.ts",
     "demo:preview": "vite preview --config demo/vite.config.ts --port 4173 --strictPort",
     "smoke": "node scripts/smoke.mjs",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "changeset": "changeset",
+    "version-packages": "node scripts/version.mjs",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7"
@@ -87,6 +90,8 @@
     }
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
     "@playwright/test": "1.63.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^22.20.7",
