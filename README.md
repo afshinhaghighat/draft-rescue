@@ -229,14 +229,9 @@ The [acceptance checks](./docs/acceptance.md) explain which test proves each req
 - **Unreadable drafts are replaced by the next save.** After a `schema-mismatch` notice the raw record is in `notice.record`; offer a copy before the user continues if the data matters.
 - **Storage eviction.** Browsers may evict site data under storage pressure unless [persistent storage](https://developer.mozilla.org/docs/Web/API/StorageManager/persist) is granted.
 
-## Releasing
+## Changelog and versions
 
-Releases are published to npm by the [release workflow](./.github/workflows/release.yml) when a `v*` tag is pushed (needs an `NPM_TOKEN` repository secret), or by hand:
-
-```bash
-npm login
-npm publish --access public
-```
+Every merged change is logged in [CHANGELOG.md](CHANGELOG.md), and each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/draft-rescue/releases). Fixes are patch releases and new features are minor releases; while the version is 0.x, a breaking change is a minor release marked **Breaking:** in the changelog. Each pull request adds a changeset (`npx changeset`); see [RELEASING.md](RELEASING.md).
 
 ## License
 
