@@ -1,6 +1,6 @@
 {
   "name": "draft-rescue",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Recover unfinished forms across refreshes and resolve conflicting drafts between browser tabs. Versioned IndexedDB snapshots (Dexie), BroadcastChannel tab sync, schema migrations and clear-on-submit, with a React hook.",
   "keywords": [
     "form",
